@@ -7,16 +7,18 @@ Sanctuary = {
     idleWaitMs = 1000,
     -- Time belongs to your weather/time resource. This map never overrides it.
     boost = {
-        enabled = false, -- The TMF lobby has no boost pads.
-        width = 3.8,
-        length = 3.5,
-        speed = 18.0, -- meters/second; approach direction selects outward or inward
-        lift = 6.0, -- One upward impulse after takeoff; gravity controls the arc.
+        enabled = true, -- SanctuaryLayout.pads: red pads at the top of the centre ramps
+        outwardOnly = true, -- Walking back up a ramp onto a pad does not launch you.
+        width = 2.6, -- Pads are 2.65 m discs.
+        length = 2.6,
+        speed = 16.0, -- meters/second
+        lift = 10.0, -- One upward impulse after takeoff; gravity controls the arc (~5 m apex, ~34 m jump).
+        maxHeight = 8.0, -- Keep the horizontal assist through the higher arc.
         takeoffDelayMs = 80,
         takeoffTimeoutMs = 500,
         cooldownMs = 1800,
-        durationMs = 1100, -- Horizontal assist only while airborne; never holds Z velocity.
-        stopBeforePortal = 4.5,
+        durationMs = 2400, -- Horizontal assist only while airborne; never holds Z velocity.
+        stopBeforePortal = 0.0, -- Pad pos is already the stop point.
         returnDistance = 22.0, -- Inward assist ends within the central island.
     },
     portals = {

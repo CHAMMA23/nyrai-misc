@@ -42,18 +42,20 @@ CreateThread(function()
             local eligible = canMove(ped)
             local portalEligible = canMove(ped, true)
             local entered
-            for _, gate in ipairs(layout.gates) do
-                local inside = geo.inPad(pos, gate, cfg.boost)
-                local along = velocity.x * gate.forward.x + velocity.y * gate.forward.y
+            -- Jump pads are separate from the gates (pad, angle, forward, pos = assist stop point).
+            for _, pad in ipairs(layout.pads or {}) do
+                local inside = geo.inPad(pos, pad, cfg.boost)
+                local along = velocity.x * pad.forward.x + velocity.y * pad.forward.y
                 if
                     cfg.boost.enabled
                     and eligible
-                    and geo.canBoost(along, inside, insidePads[gate.id], now, nextBoost)
+                    and (not cfg.boost.outwardOnly or along > 0)
+                    and geo.canBoost(along, inside, insidePads[pad.id], now, nextBoost)
                 then
                     nextBoost = now + cfg.boost.cooldownMs
                     assist = nil
                     launch = {
-                        gate = gate,
+                        gate = pad,
                         ped = ped,
                         readyAt = now + cfg.boost.takeoffDelayMs,
                         deadline = now + cfg.boost.takeoffTimeoutMs,
@@ -62,7 +64,9 @@ CreateThread(function()
                     -- Start a real jump so ground locomotion cannot swallow the impulse.
                     TaskJump(ped, false, false, false)
                 end
-                insidePads[gate.id] = inside
+                insidePads[pad.id] = inside
+            end
+            for _, gate in ipairs(layout.gates) do
                 local touching = geo.atPortal(pos, gate, cfg.portals)
                 local crossing = geo.portalEntered(pos, previousPosition, gate, cfg.portals)
                 if portalVisits[gate.id] then

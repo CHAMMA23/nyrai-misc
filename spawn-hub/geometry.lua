@@ -67,5 +67,5 @@ function SanctuaryMath.canAssist(point, gate, config, now, deadline, direction)
         and travel < limit
         and travel >= -config.length / 2 - 0.2
         and z > 0.2
-        and z < 4.0
+        and z < (config.maxHeight or 4.0)
 end
