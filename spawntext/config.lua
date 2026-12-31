@@ -1,6 +1,6 @@
 return {
     {
-        coords = vec3(-4494.6694, -4486.8745, 1202.1982),
+        coords = vec3(-6195.1, -5193.1, 936.5),
         size = 0.10,
         lines = { 'Have Fun Playing!', '~g~Join Discord~s~: discord.gg/nvmrz', '~g~League Server~s~: discord.gg/nvmleague', '~g~Server Store~s~: https://store.nvmrz.com', '~g~Leaks Server~s~: discord.gg/nvmleaks' },
     },
@@ -10,7 +10,7 @@ return {
     --     lines = { '~g~Welcome to NYRA-I~s~' },
     -- },
     {
-        coords = vec3(-4505.7153, -4486.3037, 1202.1987),
+        coords = vec3(-6205.9, -5193.1, 936.5),
         size = 0.10,
         lines = { 'Hotkeys / Commands', '~g~ESC~s~: Settings Menu', '~g~K~s~: Teleport Menu', '~g~/H~s~: Max Health', '~g~/A~s~: Max Armor' },
     },

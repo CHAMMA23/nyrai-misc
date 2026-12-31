@@ -16,9 +16,14 @@ local function inOpening(x, z, width)
     return math.abs(x) <= width and z >= 0.2 and (z <= 3.15 or x * x + (z - 3.15) ^ 2 <= width * width)
 end
 
+-- Wide gates (ranked) override the default curtain half width.
+local function halfWidth(gate, config)
+    return gate.halfWidth or config.halfWidth
+end
+
 function SanctuaryMath.atPortal(point, gate, config)
     local x, y, z = SanctuaryMath.localPoint(point, gate.pos, gate.angle)
-    return math.abs(y) <= config.halfDepth and inOpening(x, z, config.halfWidth)
+    return math.abs(y) <= config.halfDepth and inOpening(x, z, halfWidth(gate, config))
 end
 
 function SanctuaryMath.portalEntered(point, previous, gate, config)
@@ -39,12 +44,12 @@ function SanctuaryMath.portalEntered(point, previous, gate, config)
         return false
     end
     local t = -py / (y - py)
-    return inOpening(px + (x - px) * t, pz + (z - pz) * t, config.halfWidth)
+    return inOpening(px + (x - px) * t, pz + (z - pz) * t, halfWidth(gate, config))
 end
 
 function SanctuaryMath.outsidePortal(point, gate, config)
     local x, y, z = SanctuaryMath.localPoint(point, gate.pos, gate.angle)
-    return math.abs(y) > config.resetDepth or math.abs(x) > config.halfWidth + 0.5 or z < 0 or z > 6.5
+    return math.abs(y) > config.resetDepth or math.abs(x) > halfWidth(gate, config) + 0.5 or z < 0 or z > 9.0
 end
 
 function SanctuaryMath.canBoost(speedAlong, inside, wasInside, now, nextAllowed)

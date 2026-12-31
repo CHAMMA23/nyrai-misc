@@ -4,7 +4,7 @@ local core = exports.core
 local ui = exports.ui
 
 local title = 'Edit Appearance'
-local station = vec4(-4509.0, -4480.0, 1200.16, 180.0)
+local station = vec4(-6216.63, -5167.35, 934.04, 202.5) -- TMF lobby, under the CHANGE APPEARANCE sign
 
 local savedCoords = nil
 local isEditing = false

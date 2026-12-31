@@ -15,7 +15,7 @@ end
 CreateThread(function()
     exports.localpeds:CreatePedPoint({
         model = 'cs_orleans',
-        coords = vec4(-4491.0, -4480.0, 1200.16, 180.0),
+        coords = vec4(-6184.77, -5168.55, 934.04, 157.4),
         renderDistance = 150,
         onSpawn = function(entity)
             nearbyPoint = lib.points.new({
